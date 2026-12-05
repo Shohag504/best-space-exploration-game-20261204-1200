@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfall Survey — a space exploration game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Top HUD: the mission's figures. -->
+  <header id="hud-top">
+    <div class="hud-group">
+      <span class="hud-label">FUEL</span>
+      <div class="bar"><div id="fuel-bar" class="bar-fill fuel"></div></div>
+      <span id="fuel-text" class="hud-value">100%</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-label">HULL</span>
+      <div class="bar"><div id="hull-bar" class="bar-fill hull"></div></div>
+      <span id="hull-text" class="hud-value">100%</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-label">SURVEY DATA</span>
+      <span id="data-text" class="hud-value big">0 data</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-label">SITES</span>
+      <span id="sites-text" class="hud-value big">0 / 9 sites</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-label">MISSION</span>
+      <span id="clock-text" class="hud-value">T+00:00</span>
+    </div>
+    <div class="hud-group">
+      <span class="hud-label">SPEED</span>
+      <span id="speed-text" class="hud-value">0 u/s</span>
+    </div>
+    <div class="hud-group grow">
+      <span id="target-text" class="hud-value dim">No target — click a planet to navigate</span>
+    </div>
+  </header>
+
+  <!-- Survey log: what was found, in order. -->
+  <aside id="log-panel">
+    <h2>Survey Log</h2>
+    <ul id="log-list">
+      <li class="log-info"><span class="log-clock">T+00:00</span> Awaiting launch. Nine sites wait in the Reach.</li>
+    </ul>
+  </aside>
+
+  <!-- Action buttons + controls hint. -->
+  <footer id="hud-bottom">
+    <button id="scan-button" type="button">Scan [E]</button>
+    <button id="auto-button" type="button">Autopilot [T]</button>
+    <button id="help-button" type="button">Help [H]</button>
+    <span id="keys-hint">WASD / arrows — thrust &amp; steer · S — brake · click a planet to target · P — pause · M — mute</span>
+  </footer>
+
+  <div id="toast"></div>
+
+  <!-- Title screen. -->
+  <div id="title-screen" class="overlay">
+    <div class="panel">
+      <h1>STARFALL SURVEY</h1>
+      <p class="tagline">A space exploration game in the Veridia Reach</p>
+      <p id="briefing-text"></p>
+      <button id="start-button" type="button">Launch the Kestrel</button>
+      <p class="fine">WASD / arrows to fly · click a planet, then T for autopilot · E scans when in range · dock at Gatehouse Station to refuel</p>
+    </div>
+  </div>
+
+  <!-- Game over / mission complete. -->
+  <div id="game-over" class="overlay hidden">
+    <div class="panel">
+      <h1 id="over-title">SURVEY COMPLETE</h1>
+      <p id="over-text"></p>
+      <button id="again-button" type="button">Fly Again [R]</button>
+    </div>
+  </div>
+
+  <!-- Help panel. -->
+  <div id="help-panel" class="overlay hidden">
+    <div class="panel">
+      <h1>How to play</h1>
+      <ul class="help-list">
+        <li><b>W / ↑</b> thrust · <b>A D / ← →</b> steer · <b>S / ↓</b> brake</li>
+        <li><b>Click a planet</b> to set it as your target; <b>T</b> flies there on autopilot</li>
+        <li><b>E</b> scans a site when you are close — a scan takes 3 seconds and needs you to hold still</li>
+        <li><b>Fuel</b> burns when you thrust. Dock at <b>Gatehouse Station</b> (the ring at the centre) to refuel free</li>
+        <li><b>Rocks</b> cost 8 hull on impact. Hull at 0 ends the mission</li>
+        <li><b>Goal:</b> bank <b>1,000 survey data</b> from the 9 sites. The Shroud anomaly is worth 200 — if you dare</li>
+        <li><b>P</b> pause · <b>M</b> mute · <b>R</b> restart · <b>H</b> close this panel</li>
+      </ul>
+      <button id="help-close" type="button" onclick="document.getElementById('help-panel').classList.add('hidden')">Close</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
